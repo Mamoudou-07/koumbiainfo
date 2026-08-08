@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Koumbia Infos - Portail d'information local">
+  <meta name="keywords" content="Koumbia, Guinée, Actualités, Infos">
+  <title>Koumbia Infos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #ffffff;
+      color: #1a1a1a;
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      border-bottom: 1px solid #e5e5e5;
+      padding: 2rem 0;
+      position: sticky;
+      top: 0;
+      background: #ffffff;
+      z-index: 1000;
+    }
+
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      cursor: pointer;
+      color: #000;
+      transition: opacity 0.3s;
+    }
+
+    .logo:hover {
+      opacity: 0.7;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 3rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #1a1a1a;
+      font-size: 0.95rem;
+      font-weight: 500;
+      position: relative;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #666;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 5rem 2rem 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -1px;
+      color: #000;
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      color: #666;
+      max-width: 600px;
+      margin: 0 auto 2.5rem;
+      font-weight: 300;
+      line-height: 1.6;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      background: #000;
+      color: white;
+      padding: 0.9rem 2.5rem;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.3s;
+      letter-spacing: 0.3px;
+    }
+
+    .hero-cta:hover {
+      background: #333;
+      transform: translateY(-2px);
+    }
+
+    /* Featured Article */
+    .featured {
+      max-width: 1200px;
+      margin: 4rem auto;
+      padding: 0 2rem;
+    }
+
+    .featured-article {
+      border-top: 1px solid #e5e5e5;
+      padding-top: 3rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: block;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .featured-article:hover .featured-title {
+      opacity: 0.7;
+    }
+
+    .featured-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #999;
+      margin-bottom: 1rem;
+    }
+
+    .featured-title {
+      font-size: 2.5rem;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      font-weight: 700;
+      transition: opacity 0.3s;
+      letter-spacing: -0.5px;
+    }
+
+    .featured-excerpt {
+      font-size: 1.1rem;
+      color: #666;
+      max-width: 700px;
+      margin-bottom: 1.5rem;
+      font-weight: 300;
+      line-height: 1.6;
+    }
+
+    .featured-meta {
+      font-size: 0.85rem;
+      color: #999;
+      font-weight: 500;
+    }
+
+    /* Articles Grid */
+    .articles-section {
+      max-width: 1200px;
+      margin: 5rem auto;
+      padding: 0 2rem;
+    }
+
+    .section-header {
+      margin-bottom: 3rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid #e5e5e5;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #000;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: #666;
+      font-weight: 300;
+    }
+
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 3rem;
+    }
+
+    .article-item {
+      border-top: 1px solid #e5e5e5;
+      padding-top: 2rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: block;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .article-item:hover .article-title {
+      opacity: 0.6;
+    }
+
+    .article-category {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #999;
+      margin-bottom: 0.8rem;
+    }
+
+    .article-title {
+      font-size: 1.3rem;
+      line-height: 1.3;
+      margin-bottom: 0.8rem;
+      font-weight: 700;
+      transition: opacity 0.3s;
+    }
+
+    .article-excerpt {
+      font-size: 0.95rem;
+      color: #666;
+      margin-bottom: 1rem;
+      font-weight: 300;
+      line-height: 1.6;
+    }
+
+    .article-date {
+      font-size: 0.8rem;
+      color: #999;
+      font-weight: 500;
+    }
+
+    /* Article Detail */
+    .article-detail-page {
+      display: none;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+    }
+
+    .article-detail-page.active {
+      display: block;
+    }
+
+    .back-link {
+      font-size: 0.9rem;
+      color: #666;
+      text-decoration: none;
+      cursor: pointer;
+      margin-bottom: 2rem;
+      display: inline-block;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .back-link:hover {
+      color: #000;
+    }
+
+    .article-header-detail {
+      margin-bottom: 3rem;
+    }
+
+    .article-detail-title {
+      font-size: 2.8rem;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .article-detail-meta {
+      display: flex;
+      gap: 2rem;
+      font-size: 0.9rem;
+      color: #999;
+      font-weight: 500;
+      margin-bottom: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid #e5e5e5;
+    }
+
+    .article-body {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: #333;
+      font-family: 'Merriweather', serif;
+    }
+
+    .article-body h2 {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      color: #000;
+    }
+
+    .article-body ul, .article-body ol {
+      margin-left: 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .article-body li {
+      margin-bottom: 0.8rem;
+    }
+
+    .article-body p {
+      margin-bottom: 1.5rem;
+    }
+
+    /* Footer */
+    footer {
+      background: #f5f5f5;
+      padding: 4rem 2rem;
+      margin-top: 6rem;
+      border-top: 1px solid #e5e5e5;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-section h4 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      color: #000;
+    }
+
+    .footer-section p, .footer-section a {
+      font-size: 0.85rem;
+      color: #666;
+      text-decoration: none;
+      line-height: 1.8;
+      transition: color 0.3s;
+    }
+
+    .footer-section a:hover {
+      color: #000;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #e5e5e5;
+      padding-top: 2rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #999;
+    }
+
+    /* Loading Animation */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    .article-detail-page.active {
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+
+      nav ul {
+        gap: 1.5rem;
+      }
+
+      .featured-title {
+        font-size: 1.8rem;
+      }
+
+      .article-detail-title {
+        font-size: 2rem;
+      }
+
+      .articles-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <div class="logo" onclick="goHome()">Koumbia Infos</div>
+      <nav>
+        <ul>
+          <li><a onclick="goHome()">Accueil</a></li>
+          <li><a onclick="scrollToArticles()">Actualités</a></li>
+          <li><a href="https://wa.me/224613767090" target="_blank">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Home Page -->
+  <div id="homepage">
+    <!-- Hero -->
+    <section class="hero">
+      <h1>Les informations essentielles de votre communauté</h1>
+      <p>Koumbia Infos vous apporte l'actualité locale, les initiatives de développement et les informations qui façonnent votre région.</p>
+      <button class="hero-cta" onclick="scrollToArticles()">Découvrir</button>
+    </section>
+
+    <!-- Featured Article -->
+    <section class="featured">
+      <article class="featured-article" onclick="viewArticle(1)">
+        <span class="featured-label">Infrastructure</span>
+        <h2 class="featured-title">Travaux d'aménagement des pistes rurales à Koumbia</h2>
+        <p class="featured-excerpt">Les équipes s'activent pour désencaver plusieurs districts avant la saison des pluies et améliorer l'accès aux villages éloignés.</p>
+        <div class="featured-meta">01 août 2026</div>
+      </article>
+    </section>
+
+    <!-- Articles Section -->
+    <section class="articles-section" id="articlesSection">
+      <div class="section-header">
+        <h2 class="section-title">Dernières actualités</h2>
+        <p class="section-subtitle">Toutes les informations de votre région en un seul endroit</p>
+      </div>
+
+      <div class="articles-grid" id="articlesGrid"></div>
+    </section>
+  </div>
+
+  <!-- Article Detail Page -->
+  <div id="articleDetailPage" class="article-detail-page"></div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-grid">
+        <div class="footer-section">
+          <h4>À propos</h4>
+          <p>Koumbia Infos est le portail d'information local officiel de Koumbia, Guinée. Nous nous engageons à vous apporter l'actualité fiable et pertinente.</p>
+        </div>
+        <div class="footer-section">
+          <h4>Navigation</h4>
+          <a onclick="goHome()" style="display: block;">Accueil</a>
+          <a onclick="scrollToArticles()" style="display: block;">Actualités</a>
+          <a href="https://wa.me/224613767090" target="_blank" style="display: block;">Nous contacter</a>
+        </div>
+        <div class="footer-section">
+          <h4>Contact</h4>
+          <p>Téléphone: +224 613 76 70 90</p>
+          <p>Email: infos@koumbia.sn</p>
+          <p>Koumbia, Gaoual, Guinée</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Koumbia Infos. Tous droits réservés.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const articles = [
+      {
+        id: 1,
+        title: "Infrastructures : Travaux d'aménagement des pistes rurales à Koumbia",
+        category: "Infrastructure",
+        date: "01 août 2026",
+        excerpt: "Les équipes s'activent pour désencaver plusieurs districts avant la saison des pluies.",
+        content: `<h2>Amélioration des accès ruraux</h2>
+          <p>Les travaux d'aménagement des pistes rurales à Koumbia sont en cours. Cette initiative vise à améliorer l'accès aux villages éloignés et faciliter le commerce local. Les nouvelles équipes techniques ont mis en place un calendrier ambitieux pour désencaver plusieurs districts avant le début de la saison des pluies.</p>
+          
+          <h2>Actions engagées</h2>
+          <p>Le projet englobe la réparation des routes existantes, la construction de nouvelles voies d'accès, l'installation de ponts temporaires et la formation des équipes locales. Ces mesures permettront une meilleure circulation des marchandises, un accès amélioré aux services de santé et une réduction du temps de trajet pour les écoliers.</p>
+          
+          <p>Le gouvernement local a mobilisé les ressources nécessaires pour assurer le succès de ce projet stratégique. Le budget total est estimé à plusieurs milliards de francs guinéens, avec un échéancier de 18 mois pour la réalisation complète.</p>`
+      },
+      {
+        id: 2,
+        title: "Campagne de sensibilisation et de soins au Centre de Santé",
+        category: "Santé",
+        date: "26 juillet 2026",
+        excerpt: "Interventions récentes et matériels reçus pour renforcer la prise en charge des patients.",
+        content: `<h2>Mobilisation du secteur santé</h2>
+          <p>Le Centre de Santé de Koumbia a lancé une grande campagne de sensibilisation et de soins. Cette initiative vise à améliorer l'accès aux services de santé pour tous les habitants. Les activités comprennent des consultations gratuites, des vaccinations, des dépistages de maladies courantes et la formation des agents de santé.</p>
+          
+          <h2>Impact et résultats</h2>
+          <p>Le centre a récemment reçu des matériels médicaux importants qui renforcent considérablement sa capacité à traiter les patients. Plus de 500 personnes ont déjà bénéficié de cette campagne en juillet, avec une attention particulière portée aux femmes enceintes et aux enfants de moins de 5 ans.</p>
+          
+          <p>L'équipe médicale est mobilisée pour offrir les meilleurs soins possibles. Les résultats sont très encourageants et le centre envisage de prolonger cette initiative au-delà de la période prévue.</p>`
+      },
+      {
+        id: 3,
+        title: "Jour de marché : Point sur les cours des céréales et du bétail",
+        category: "Économie",
+        date: "25 juillet 2026",
+        excerpt: "Les commerçants et éleveurs échangent sur les prix fixés cette semaine.",
+        content: `<h2>Situation économique locale</h2>
+          <p>Le marché hebdomadaire de Koumbia est un centre névralgique du commerce local. Cette semaine, nous avons recueilli les informations sur les cours des principaux produits. Les prix actuels montrent une stabilité relative.</p>
+          
+          <h2>Données de marché</h2>
+          <p>Le riz se négocie entre 45 000 et 50 000 GNF, le maïs entre 35 000 et 40 000 GNF. Le bétail, par tête, est coté entre 500 000 et 800 000 GNF. Les fruits et légumes varient selon les espèces.</p>
+          
+          <p>L'analyse des commerçants indique une stabilité relative des prix cette semaine. Cependant, certains produits agricoles montrent une tendance à la hausse due aux conditions météorologiques récentes. Le gouvernement est en contact avec les grands commerçants pour maintenir des prix raisonnables et accessibles pour tous.</p>`
+      },
+      {
+        id: 4,
+        title: "Formation intensive des agents de santé communautaires",
+        category: "Santé",
+        date: "20 juillet 2026",
+        excerpt: "Les nouveaux protocoles de traitement sont expliqués aux équipes locales.",
+        content: `<h2>Renforcement des capacités</h2>
+          <p>Une session de formation importante s'est déroulée au Centre de Santé de Koumbia. Les agents de santé communautaires ont reçu une formation approfondie sur les nouveaux protocoles de traitement.</p>
+          
+          <h2>Contenu de la formation</h2>
+          <p>Les formateurs, venus de Conakry, ont couvert la gestion des infections, les soins pré et post-natals, la vaccination infantile et les premiers soins d'urgence. Ils ont partagé les meilleures pratiques internationales et adapté les connaissances au contexte local de Koumbia. 35 agents ont participé à cette formation.</p>
+          
+          <p>Cette initiative améliorera significativement la qualité des soins dans les villages reculés. Les agents formés pourront maintenant prendre des décisions mieux informées et offrir une meilleure prise en charge.</p>`
+      },
+      {
+        id: 5,
+        title: "Techniques agricoles modernes : Formation des paysans locaux",
+        category: "Économie",
+        date: "18 juillet 2026",
+        excerpt: "Des experts forment les agriculteurs aux méthodes innovantes.",
+        content: `<h2>Modernisation agricole</h2>
+          <p>Un projet de développement agricole visant à moderniser les pratiques de culture a démarré à Koumbia. Les agriculteurs locaux reçoivent une formation intensive sur les techniques innovantes.</p>
+          
+          <h2>Innovations présentées</h2>
+          <p>Le programme porte sur l'agroforesterie, l'utilisation d'engrais naturels, la gestion optimisée de l'eau, la rotation des cultures et la protection contre les ravageurs. Ces techniques permettront d'augmenter les rendements tout en préservant l'environnement.</p>
+          
+          <p>Plus de 200 agriculteurs ont participé au premier atelier. L'initiative prévoit également la fourniture de semences améliorées et d'outils modernes. Les résultats préliminaires montrent déjà une augmentation de 30% des rendements pour les participants.</p>`
+      },
+      {
+        id: 6,
+        title: "Initiative diaspora : Réhabilitation de l'école primaire",
+        category: "Éducation",
+        date: "15 juillet 2026",
+        excerpt: "Les contributions collectées permettent le lancement du chantier de rénovation.",
+        content: `<h2>Mobilisation pour l'éducation</h2>
+          <p>La diaspora koumbiaise s'est mobilisée pour soutenir l'éducation locale. Une campagne de collecte de fonds a permis de réunir les ressources pour réhabiliter l'école primaire de Koumbia.</p>
+          
+          <h2>Travaux prévus</h2>
+          <p>Le projet comprend la réparation des toitures, l'installation de nouvelles tables-bancs, la construction de latrines, l'électrification des classes et l'achat de matériel pédagogique. Le budget total s'élève à 50 millions de francs guinéens.</p>
+          
+          <p>Cette initiative montre le fort engagement de la diaspora envers le développement. Les travaux devraient débuter en septembre 2026 et s'achever avant la rentrée scolaire 2027. Une cérémonie d'inauguration est prévue en présence des représentants de la diaspora.</p>`
+      }
+    ];
+
+    function renderArticles() {
+      const grid = document.getElementById('articlesGrid');
+      grid.innerHTML = articles.filter((_, i) => i !== 0).map(article => `
+        <article class="article-item" onclick="viewArticle(${article.id})">
+          <span class="article-category">${article.category}</span>
+          <h3 class="article-title">${article.title}</h3>
+          <p class="article-excerpt">${article.excerpt}</p>
+          <div class="article-date">${article.date}</div>
+        </article>
+      `).join('');
+    }
+
+    function viewArticle(id) {
+      const article = articles.find(a => a.id === id);
+      if (!article) return;
+
+      document.getElementById('homepage').style.display = 'none';
+      document.getElementById('articleDetailPage').classList.add('active');
+      document.getElementById('articleDetailPage').innerHTML = `
+        <a class="back-link" onclick="goHome()">← Retour</a>
+        <article>
+          <div class="article-header-detail">
+            <h1 class="article-detail-title">${article.title}</h1>
+            <div class="article-detail-meta">
+              <span>${article.category}</span>
+              <span>${article.date}</span>
+            </div>
+          </div>
+          <div class="article-body">
+            ${article.content}
+          </div>
+        </article>
+      `;
+      window.scrollTo(0, 0);
+    }
+
+    function goHome() {
+      document.getElementById('homepage').style.display = 'block';
+      document.getElementById('articleDetailPage').classList.remove('active');
+      window.scrollTo(0, 0);
+    }
+
+    function scrollToArticles() {
+      document.getElementById('articlesSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    renderArticles();
+  </script>
+</body>
+</html>
